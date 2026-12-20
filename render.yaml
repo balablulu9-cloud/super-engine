@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: super-engine
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev --ignore-scripts
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: PROXY_KEY
+        sync: false

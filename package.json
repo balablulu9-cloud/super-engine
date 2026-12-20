@@ -1,0 +1,39 @@
+{
+	"name": "dynamo-proxy",
+	"version": "0.1.0",
+	"description": "A tiny, fast, high-fidelity service-worker web proxy engine.",
+	"type": "module",
+	"license": "MIT",
+	"main": "./server/index.js",
+	"exports": {
+		".": "./server/index.js",
+		"./server": "./server/index.js",
+		"./rewriter": "./src/shared/js.js",
+		"./html": "./src/shared/html.js",
+		"./path": "./server/path.js"
+	},
+	"files": [
+		"dist",
+		"server",
+		"src"
+	],
+	"scripts": {
+		"build": "node build.js",
+		"test": "node --test test/*.test.js",
+		"demo": "node demo/server.js"
+	},
+	"engines": {
+		"node": ">=18"
+	},
+	"devDependencies": {
+		"esbuild": "^0.28.2"
+	},
+	"peerDependenciesMeta": {
+		"@mercuryworkshop/epoxy-tls": {
+			"optional": true
+		}
+	},
+	"optionalDependencies": {
+		"@mercuryworkshop/epoxy-tls": "^2.1.20-1"
+	}
+}
